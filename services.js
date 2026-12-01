@@ -1,7 +1,8 @@
 /* Services page: built from content/services.json (editable on the admin page) */
 (function () {
-  const root = document.getElementById('services-page');
-  if (!root) return;
+  const root = document.getElementById('services-page');     // services.html: all packages
+  const detail = document.getElementById('service-detail');  // service.html?s=<slug>: one package
+  if (!root && !detail) return;
   const esc = s => String(s ?? '').replace(/[&"<>]/g, c => ({ '&': '&amp;', '"': '&quot;', '<': '&lt;', '>': '&gt;' }[c]));
   const ICONS = {
     play: '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-2 14.5v-9l7 4.5-7 4.5z"/></svg>',
@@ -19,6 +20,7 @@
   ]).then(([d, config]) => {
     if (config && typeof updateSiteWide === 'function') updateSiteWide(config);
     if (!d) return;
+    if (detail) return renderDetail(d, config);
     const upwork = config && /^https:\/\//.test(config.upwork || '') ? config.upwork : '';
     const services = (d.services || []).filter(s => s && s.name);
     root.innerHTML = `
@@ -30,13 +32,13 @@
         </header>
         <div class="sv-grid">
           ${services.map((s, i) => `
-          <article class="sv-card fade-in-up" style="transition-delay:${i * 70}ms">
+          <article class="sv-card fade-in-up${s.slug ? ' sv-card--link' : ''}" style="transition-delay:${i * 70}ms">
             <span class="sv-icon" aria-hidden="true">${ICONS[s.icon] || ICONS.layers}</span>
-            <h2 class="sv-name">${esc(s.name)}</h2>
+            <h2 class="sv-name">${s.slug ? `<a class="sv-card-link" href="service.html?s=${encodeURIComponent(s.slug)}">${esc(s.name)}</a>` : esc(s.name)}</h2>
             ${s.description ? `<p class="sv-desc">${esc(s.description)}</p>` : ''}
             <div class="sv-foot">
               <div class="sv-price"><span class="sv-from">Starting price</span><span class="sv-amount">${esc(s.price)}</span></div>
-              <a class="sv-quote" href="contact.html">Get a quote &rarr;</a>
+              ${s.slug ? `<span class="sv-quote" aria-hidden="true">What's included &rarr;</span>` : `<a class="sv-quote" href="contact.html">Get a quote &rarr;</a>`}
             </div>
           </article>`).join('')}
         </div>
@@ -58,4 +60,72 @@
     }), { threshold: 0.15 });
     root.querySelectorAll('.fade-in-up').forEach(el => io.observe(el));
   });
+
+  function renderDetail(d, config) {
+    const slug = new URLSearchParams(location.search).get('s') || '';
+    const all = (d.services || []).filter(x => x && x.name && x.slug);
+    const s = all.find(x => x.slug === slug);
+    const upwork = config && /^https:\/\//.test(config.upwork || '') ? config.upwork : '';
+    if (!s) {
+      detail.innerHTML = `<div class="container"><a class="jr-back" href="services.html">&larr; All services</a>
+        <p class="sv-missing">Sorry, that service couldn't be found.</p></div>`;
+      detail.hidden = false;
+      return;
+    }
+    const check = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>';
+    detail.innerHTML = `
+      <div class="container">
+        <a class="jr-back" href="services.html">&larr; All services</a>
+        <header class="sd-head">
+          <span class="sv-icon sd-icon" aria-hidden="true">${ICONS[s.icon] || ICONS.layers}</span>
+          <div class="sd-head-text">
+            <h1 class="sd-title">${esc(s.name)}</h1>
+            ${s.description ? `<p class="sd-lead">${esc(s.description)}</p>` : ''}
+          </div>
+          <div class="sd-price-card">
+            <span class="sv-from">Starting price</span>
+            <span class="sd-amount">${esc(s.price)}</span>
+            <a href="contact.html" class="btn btn-primary sd-btn">Request a quote</a>
+            ${upwork ? `<a href="${esc(upwork)}" class="sd-upwork" target="_blank" rel="noopener noreferrer">or hire me on Upwork &rarr;</a>` : ''}
+          </div>
+        </header>
+
+        <div class="sd-columns">
+          ${(s.deliverables || []).length ? `<section class="sd-block sd-get">
+            <h2 class="cs-h2">What you'll get</h2>
+            <ul class="sd-checks">${s.deliverables.map(x => `<li><span class="sd-check">${check}</span>${esc(x)}</li>`).join('')}</ul>
+          </section>` : ''}
+          ${(s.needs || []).length ? `<aside class="sd-block sd-needs">
+            <h2 class="sd-h3">What I'll need from you</h2>
+            <ul>${s.needs.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+          </aside>` : ''}
+        </div>
+
+        ${(s.process || []).length ? `<section class="sd-block">
+          <h2 class="cs-h2">How I'll deliver it</h2>
+          <ol class="sd-steps">${s.process.map((p, i) => `
+            <li><span class="sd-step-num">${i + 1}</span><div><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p></div></li>`).join('')}
+          </ol>
+        </section>` : ''}
+
+        ${d.priceNote ? `<p class="sv-note">${esc(d.priceNote)}</p>` : ''}
+
+        <div class="jr-cta sv-cta">
+          <p>Ready to get started?</p>
+          <span class="sv-cta-text">Tell me about your project and I'll send a fixed quote.</span>
+          <div class="sv-cta-actions">
+            <a href="contact.html" class="btn btn-primary">Request a quote</a>
+            ${upwork ? `<a href="${esc(upwork)}" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Hire me on Upwork</a>` : ''}
+          </div>
+        </div>
+
+        ${all.length > 1 ? `<nav class="sd-others" aria-label="Other services">
+          <h2 class="sd-h3">Other services</h2>
+          <div>${all.filter(x => x !== s).map(x => `<a href="service.html?s=${encodeURIComponent(x.slug)}">${esc(x.name)}</a>`).join('')}</div>
+        </nav>` : ''}
+      </div>`;
+    document.title = `${s.name} | Services | Zainab Noor`;
+    document.querySelector('.navbar-nav a[href="services.html"]')?.classList.add('active');
+    detail.hidden = false;
+  }
 })();

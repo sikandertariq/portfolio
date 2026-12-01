@@ -288,6 +288,25 @@ collections:
               - { name: price, label: "Starting Price", widget: string, hint: "e.g. $150–$500+ or $50/hour" }
               - { name: description, label: "Short Description", widget: text, required: false }
               - { name: icon, label: "Icon", widget: select, required: false, options: ["play", "layers", "clipboard", "chat", "monitor", "search", "user"] }
+              - { name: slug, label: "Page Address", widget: string, required: false, hint: "Lowercase-words-with-dashes, used in the link to this service's own page, e.g. rise-360-development. Leave blank for no page." }
+              - name: deliverables
+                label: "What You'll Get"
+                widget: list
+                required: false
+                field: { name: item, label: "Deliverable", widget: string }
+              - name: process
+                label: "How I'll Deliver It (steps)"
+                widget: list
+                required: false
+                summary: "{{fields.title}}"
+                fields:
+                  - { name: title, label: "Step", widget: string }
+                  - { name: text, label: "What happens", widget: text }
+              - name: needs
+                label: "What I'll Need From You"
+                widget: list
+                required: false
+                field: { name: item, label: "Item", widget: string }
           - { name: priceNote, label: "Note Under the Prices", widget: text, required: false }
           - { name: ctaTitle, label: "Bottom Box Heading", widget: string, required: false }
           - { name: ctaText, label: "Bottom Box Text", widget: text, required: false }

@@ -1,6 +1,6 @@
 {
-  "eyebrow": "Services",
-  "title": "Learning that works, at a clear price",
+  "eyebrow": "",
+  "title": "Services",
   "intro": "Professional services through fixed-price packages.",
   "priceNote": "Example starting prices in USD. Every project gets a fixed quote after a short chat about scope.",
   "services": [
@@ -8,43 +8,290 @@
       "name": "Articulate Storyline development",
       "price": "$150–$500+",
       "icon": "play",
-      "description": "Interactive, scenario-based modules with branching, quizzes and custom interactions, published as SCORM for your LMS."
+      "description": "Interactive, scenario-based modules with branching, quizzes and custom interactions, published as SCORM for your LMS.",
+      "slug": "storyline-development",
+      "deliverables": [
+        "A fully built, interactive Storyline module",
+        "Scenario-based activities with branching paths",
+        "Knowledge checks and a scored quiz with feedback",
+        "Custom interactions (click-to-reveal, drag-and-drop, tabs and more)",
+        "SCORM package ready to upload to your LMS",
+        "The editable .story source file"
+      ],
+      "process": [
+        {
+          "title": "Discovery call",
+          "text": "We agree the goal, the audience, the content you have and what learners should be able to do."
+        },
+        {
+          "title": "Storyboard",
+          "text": "I map the screens, scenarios, interactions and assessment, and share it for your sign-off."
+        },
+        {
+          "title": "Build",
+          "text": "I develop the module in Storyline with your branding, visuals and interactions."
+        },
+        {
+          "title": "Review & refine",
+          "text": "You review a working version; I make the agreed revisions."
+        },
+        {
+          "title": "Publish & hand over",
+          "text": "I publish to SCORM, test it, and hand over the files."
+        }
+      ],
+      "needs": [
+        "Your source content (slides, documents or SME notes)",
+        "Your brand colours, fonts and logo",
+        "Your LMS name and SCORM version, if you have them",
+        "One point of contact for reviews"
+      ]
     },
     {
       "name": "Rise 360 course development",
       "price": "$150–$400+",
       "icon": "layers",
-      "description": "Clean, mobile-friendly Rise courses built from your content, with knowledge checks and interactive blocks."
+      "description": "Clean, mobile-friendly Rise courses built from your content, with knowledge checks and interactive blocks.",
+      "slug": "rise-360-development",
+      "deliverables": [
+        "A responsive Rise 360 course that works on any device",
+        "Clear lessons built from your content",
+        "Knowledge checks and interactive blocks (tabs, accordions, flashcards, scenarios)",
+        "Visuals and formatting matched to your brand",
+        "SCORM or web export for your LMS",
+        "Shared access to the Rise course for future edits"
+      ],
+      "process": [
+        {
+          "title": "Content review",
+          "text": "I review your material and agree the course outline and learning objectives with you."
+        },
+        {
+          "title": "Outline sign-off",
+          "text": "You approve the lesson structure before building starts."
+        },
+        {
+          "title": "Build in Rise",
+          "text": "I write and organise the content into engaging Rise blocks with checks for understanding."
+        },
+        {
+          "title": "Review & refine",
+          "text": "You review the course link and I make the agreed changes."
+        },
+        {
+          "title": "Export & hand over",
+          "text": "I export for your LMS and share the course with you."
+        }
+      ],
+      "needs": [
+        "Your source content",
+        "Brand colours and logo",
+        "Images or permission to use stock imagery",
+        "One point of contact for reviews"
+      ]
     },
     {
       "name": "LMS content audit",
       "price": "$150–$350",
       "icon": "clipboard",
-      "description": "A review of your existing courses for structure, clarity, accessibility and learner experience, with clear recommendations."
+      "description": "A review of your existing courses for structure, clarity, accessibility and learner experience, with clear recommendations.",
+      "slug": "lms-content-audit",
+      "deliverables": [
+        "A review of your existing courses against learning design best practice",
+        "Checks for structure, clarity, engagement, assessment and accessibility",
+        "A prioritised list of quick wins and bigger improvements",
+        "Example rewrites or redesigned screens for key issues",
+        "A summary report you can share with your team",
+        "A walkthrough call of the findings"
+      ],
+      "process": [
+        {
+          "title": "Scope",
+          "text": "We agree which courses or modules to audit and what matters most to you."
+        },
+        {
+          "title": "Access",
+          "text": "You give me reviewer access to the LMS or exported course files."
+        },
+        {
+          "title": "Audit",
+          "text": "I go through each course as a learner and as a designer, noting issues and opportunities."
+        },
+        {
+          "title": "Report",
+          "text": "I write up the findings with clear, prioritised recommendations."
+        },
+        {
+          "title": "Walkthrough",
+          "text": "We go through the report together and plan next steps."
+        }
+      ],
+      "needs": [
+        "Reviewer access to your LMS or the course files",
+        "Any learner feedback or completion data you have",
+        "Your goals for the courses"
+      ]
     },
     {
       "name": "Instructional design consultation",
       "price": "$50/hour",
       "icon": "chat",
-      "description": "One-to-one advice on course structure, learning objectives, assessments or your next learning project."
+      "description": "One-to-one advice on course structure, learning objectives, assessments or your next learning project.",
+      "slug": "instructional-design-consultation",
+      "deliverables": [
+        "A focused one-to-one session on your learning project",
+        "Advice on structure, objectives, assessments or delivery format",
+        "Feedback on existing materials, if you share them",
+        "A short written summary of recommendations and next steps"
+      ],
+      "process": [
+        {
+          "title": "Book a time",
+          "text": "Tell me what you'd like to discuss and pick a time that suits you."
+        },
+        {
+          "title": "Share materials",
+          "text": "Send anything you'd like me to look at beforehand."
+        },
+        {
+          "title": "Consultation",
+          "text": "We work through your questions together on a video call."
+        },
+        {
+          "title": "Summary",
+          "text": "I send a short summary of what we covered and the recommended next steps."
+        }
+      ],
+      "needs": [
+        "A short description of your project or question",
+        "Any materials you'd like feedback on"
+      ]
     },
     {
       "name": "E-learning course development",
       "price": "$300–$1,000+",
       "icon": "monitor",
-      "description": "End-to-end course design and build: analysis, storyboard, visual design, development and revisions."
+      "description": "End-to-end course design and build: analysis, storyboard, visual design, development and revisions.",
+      "slug": "elearning-course-development",
+      "deliverables": [
+        "An end-to-end course, from analysis to final build",
+        "Learning objectives and a course outline",
+        "A full storyboard or script",
+        "A visually designed, interactive course with assessments",
+        "SCORM package for your LMS (or the format you need)",
+        "Source files and a short handover guide"
+      ],
+      "process": [
+        {
+          "title": "Analysis",
+          "text": "We define the performance goal, the audience and what learners need to do differently."
+        },
+        {
+          "title": "Design",
+          "text": "I write objectives, an outline and the assessment plan for your approval."
+        },
+        {
+          "title": "Storyboard",
+          "text": "I script every screen, scenario and interaction for your review."
+        },
+        {
+          "title": "Development",
+          "text": "I build the course with visuals, interactions and assessments."
+        },
+        {
+          "title": "Review, test & launch",
+          "text": "You review, I make the agreed revisions, test it in your LMS and hand everything over."
+        }
+      ],
+      "needs": [
+        "Access to a subject matter expert",
+        "Existing content, policies or process documents",
+        "Brand guidelines",
+        "Your LMS details"
+      ]
     },
     {
       "name": "Training needs analysis",
       "price": "$150–$400",
       "icon": "search",
-      "description": "Pinpoint the real performance gaps and what training (or non-training) solution will actually close them."
+      "description": "Pinpoint the real performance gaps and what training (or non-training) solution will actually close them.",
+      "slug": "training-needs-analysis",
+      "deliverables": [
+        "A clear picture of the performance gap and its causes",
+        "Findings from stakeholder and learner input",
+        "An action map linking business goals to what people need to do",
+        "Recommendations: training, job aids, or non-training fixes",
+        "A short report with a proposed learning plan"
+      ],
+      "process": [
+        {
+          "title": "Kick-off",
+          "text": "We agree the business goal and who I should talk to."
+        },
+        {
+          "title": "Gather input",
+          "text": "I run short interviews or surveys with stakeholders and learners, and review existing data."
+        },
+        {
+          "title": "Analyse",
+          "text": "I map the gaps between what people do now and what they need to do, and why."
+        },
+        {
+          "title": "Recommend",
+          "text": "I propose the right mix of solutions, including where training isn't the answer."
+        },
+        {
+          "title": "Present",
+          "text": "We go through the report and agree the next steps."
+        }
+      ],
+      "needs": [
+        "Access to a few stakeholders and learners",
+        "Any performance data, feedback or job descriptions",
+        "A clear business goal"
+      ]
     },
     {
       "name": "Employee onboarding programme",
       "price": "$300–$1,000+",
       "icon": "user",
-      "description": "A structured onboarding journey with modules, job aids and checklists that help new starters become productive faster."
+      "description": "A structured onboarding journey with modules, job aids and checklists that help new starters become productive faster.",
+      "slug": "employee-onboarding-programme",
+      "deliverables": [
+        "A structured onboarding journey for new starters",
+        "Bite-sized modules for the essentials (eLearning or Rise)",
+        "Job aids, checklists and quick-reference guides",
+        "A manager or buddy guide",
+        "A simple plan for the first days and weeks",
+        "Files ready for your LMS or shared drive"
+      ],
+      "process": [
+        {
+          "title": "Discovery",
+          "text": "We map what new starters need to know and do in their first weeks."
+        },
+        {
+          "title": "Journey design",
+          "text": "I design the onboarding flow: what happens when, in which format."
+        },
+        {
+          "title": "Build",
+          "text": "I create the modules, job aids and guides."
+        },
+        {
+          "title": "Review & pilot",
+          "text": "You review the materials, and we can try them with a new starter."
+        },
+        {
+          "title": "Launch & hand over",
+          "text": "I make the final changes and hand over everything, ready to use."
+        }
+      ],
+      "needs": [
+        "Your current onboarding materials or process",
+        "Access to a manager or recent new starter",
+        "Brand guidelines and your LMS or platform details"
+      ]
     }
   ],
   "ctaTitle": "Not sure which package fits?",
