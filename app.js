@@ -648,11 +648,15 @@ async function renderResumePage() {
 }
 
 
-// Contact cards (WhatsApp / email / LinkedIn) — used on the Contact page
+// Upwork "up" mark for the contact card
+const UPWORK_ICON = '<svg viewBox="0 0 24 24"><path d="M18.56 13.97c-1.03 0-2-.44-2.88-1.15l.21-1.01.01-.04c.19-1.07.8-2.87 2.66-2.87a2.54 2.54 0 0 1 0 5.07zm0-7.64c-2.38 0-4.22 1.55-4.97 4.1a17.6 17.6 0 0 1-2.06-4.33H9.6v5.97a2.1 2.1 0 0 1-4.2 0V6.1H3.47v5.97a4.03 4.03 0 0 0 8.06 0v-1a18.6 18.6 0 0 0 1.48 2.38l-1.25 5.9h2.05l.9-4.27c.8.5 1.71.82 2.85.82a4.54 4.54 0 1 0 0-9.07z"/></svg>';
+
+// Contact cards (WhatsApp / email / LinkedIn / Upwork) — used on the Contact page
 function renderContactCards(list, config) {
   if (!list) return;
   const waDigits = String(config.whatsapp || '').replace(/\D/g, '');
   const linkedin = safeHttpsUrl(config.linkedin);
+  const upwork = safeHttpsUrl(config.upwork);
   const card = (href, icon, label, value, newTab) => `
     <a class="resume-contact-card" href="${escapeAttr(href)}"${newTab ? ' target="_blank" rel="noopener noreferrer"' : ''}>
       <span class="resume-contact-icon">${icon}</span>
@@ -662,6 +666,7 @@ function renderContactCards(list, config) {
     waDigits && card(`https://wa.me/${waDigits}`, RESUME_ICONS.whatsapp, 'WhatsApp', config.whatsapp, true),
     config.email && card(`mailto:${config.email}`, ICONS.email, 'Email', config.email, false),
     linkedin && card(linkedin, ICONS.linkedin, 'LinkedIn', 'View my profile', true),
+    upwork && card(upwork, UPWORK_ICON, 'Upwork', 'Hire me & see my reviews', true),
   ].filter(Boolean).join('');
 }
 
