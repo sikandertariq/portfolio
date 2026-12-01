@@ -1,0 +1,52 @@
+{
+  "eyebrow": "Services",
+  "title": "Learning that works, at a clear price",
+  "intro": "Professional services through fixed-price packages.",
+  "priceNote": "Example starting prices in USD. Every project gets a fixed quote after a short chat about scope.",
+  "services": [
+    {
+      "name": "Articulate Storyline development",
+      "price": "$150–$500+",
+      "icon": "play",
+      "description": "Interactive, scenario-based modules with branching, quizzes and custom interactions, published as SCORM for your LMS."
+    },
+    {
+      "name": "Rise 360 course development",
+      "price": "$150–$400+",
+      "icon": "layers",
+      "description": "Clean, mobile-friendly Rise courses built from your content, with knowledge checks and interactive blocks."
+    },
+    {
+      "name": "LMS content audit",
+      "price": "$150–$350",
+      "icon": "clipboard",
+      "description": "A review of your existing courses for structure, clarity, accessibility and learner experience, with clear recommendations."
+    },
+    {
+      "name": "Instructional design consultation",
+      "price": "$50/hour",
+      "icon": "chat",
+      "description": "One-to-one advice on course structure, learning objectives, assessments or your next learning project."
+    },
+    {
+      "name": "E-learning course development",
+      "price": "$300–$1,000+",
+      "icon": "monitor",
+      "description": "End-to-end course design and build: analysis, storyboard, visual design, development and revisions."
+    },
+    {
+      "name": "Training needs analysis",
+      "price": "$150–$400",
+      "icon": "search",
+      "description": "Pinpoint the real performance gaps and what training (or non-training) solution will actually close them."
+    },
+    {
+      "name": "Employee onboarding programme",
+      "price": "$300–$1,000+",
+      "icon": "user",
+      "description": "A structured onboarding journey with modules, job aids and checklists that help new starters become productive faster."
+    }
+  ],
+  "ctaTitle": "Not sure which package fits?",
+  "ctaText": "Tell me about your project and I'll suggest the right option and a fixed quote."
+}

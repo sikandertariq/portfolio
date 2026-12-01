@@ -262,3 +262,32 @@ collections:
             fields:
               - { name: image, label: "Image", widget: image }
               - { name: caption, label: "Caption", widget: string, required: false }
+
+  # ----------------------------------------------------------
+  # 5) SERVICES — the Services page
+  # ----------------------------------------------------------
+  - name: services
+    label: "Services"
+    icon: sell
+    files:
+      - name: services
+        label: "Services Page"
+        file: "content/services.json"
+        description: "Your service packages and starting prices."
+        fields:
+          - { name: eyebrow, label: "Small Label Above the Title", widget: string, required: false }
+          - { name: title, label: "Page Title", widget: string }
+          - { name: intro, label: "Intro Line", widget: text, required: false }
+          - name: services
+            label: "Services"
+            label_singular: "Service"
+            widget: list
+            summary: "{{fields.name}} — {{fields.price}}"
+            fields:
+              - { name: name, label: "Service Name", widget: string }
+              - { name: price, label: "Starting Price", widget: string, hint: "e.g. $150–$500+ or $50/hour" }
+              - { name: description, label: "Short Description", widget: text, required: false }
+              - { name: icon, label: "Icon", widget: select, required: false, options: ["play", "layers", "clipboard", "chat", "monitor", "search", "user"] }
+          - { name: priceNote, label: "Note Under the Prices", widget: text, required: false }
+          - { name: ctaTitle, label: "Bottom Box Heading", widget: string, required: false }
+          - { name: ctaText, label: "Bottom Box Text", widget: text, required: false }
