@@ -1,0 +1,73 @@
+{
+  "id": "missing-trk-27",
+  "flagship": true,
+  "title": "Missing TRK-27",
+  "subtitle": "A Vehicle Gateway investigation: scenario-based eLearning for Motive",
+  "eyebrow": "Scenario-based eLearning · Branching scenario",
+  "cover": "/assets/trk27/cover.jpg",
+  "hero": "",
+  "cardDescription": "A routine delivery turns unexpected when TRK 27 appears to head the wrong way. Learners step into the role of a fleet operations manager and use Motive's Vehicle Gateway and fleet tools to find out what's really happening.",
+  "tools": [],
+  "facts": [
+    {
+      "label": "Client",
+      "value": "Motive"
+    },
+    {
+      "label": "Type",
+      "value": "Scenario-based eLearning"
+    },
+    {
+      "label": "Learner role",
+      "value": "Fleet Operations Manager"
+    }
+  ],
+  "sections": [
+    {
+      "type": "embed",
+      "heading": "Play the course",
+      "intro": "Click through the scenario yourself. Choose an answer at each decision point to see the feedback.",
+      "url": "https://docs.google.com/presentation/d/e/2PACX-1vQW4GPnbOcIO01abnZj9aFrbxw00rJKiXYfUHP6Mi1-pBovcMD1piDB3gsK8JMMSP2v4SrnMRy2TJvV/embed?start=false&loop=false&delayms=60000",
+      "link": "https://docs.google.com/presentation/d/e/2PACX-1vQW4GPnbOcIO01abnZj9aFrbxw00rJKiXYfUHP6Mi1-pBovcMD1piDB3gsK8JMMSP2v4SrnMRy2TJvV/pub?start=false&loop=false&delayms=60000",
+      "title": "Missing TRK-27 course"
+    },
+    {
+      "type": "gallery",
+      "heading": "Inside the experience",
+      "images": [
+        {
+          "image": "/assets/trk27/01-cover.jpg",
+          "caption": "Missing TRK-27: a Vehicle Gateway investigation"
+        },
+        {
+          "image": "/assets/trk27/02-briefing.jpg",
+          "caption": "The dispatch briefing from Daniel, the fleet manager"
+        },
+        {
+          "image": "/assets/trk27/03-fleet-alert.jpg",
+          "caption": "Fleet alert: TRK 27 is off route"
+        },
+        {
+          "image": "/assets/trk27/04-decision.jpg",
+          "caption": "Decision point: what should we do next?"
+        },
+        {
+          "image": "/assets/trk27/05-fleet-dashboard.jpg",
+          "caption": "Checking TRK 27 in the fleet dashboard"
+        },
+        {
+          "image": "/assets/trk27/06-driver-call.jpg",
+          "caption": "Calling Marcus, the driver"
+        },
+        {
+          "image": "/assets/trk27/07-serial-mismatch.jpg",
+          "caption": "Serial number mismatch on the Vehicle Gateway"
+        },
+        {
+          "image": "/assets/trk27/08-investigation-solved.jpg",
+          "caption": "Investigation solved"
+        }
+      ]
+    }
+  ]
+}

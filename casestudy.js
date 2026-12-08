@@ -15,7 +15,7 @@
     fetch('content/cases.json', { cache: 'no-cache' })
       .then(r => (r.ok ? r.json() : null))
       .then(list => (list?.cases || []).filter(okId).forEach((id, i) =>
-        load(id).then(c => c && c.title && addCard(c, id, 2 + i))))
+        load(id).then(c => c && c.title && addCard(c, id, c.flagship ? 0 : 2 + i))))
       .catch(() => {});
   } else {
     const id = new URLSearchParams(location.search).get('c');
@@ -29,11 +29,12 @@
   function addCard(c, id, order) {
     const href = `case.html?c=${encodeURIComponent(id)}`;
     const card = document.createElement('div');
-    card.className = 'project-card cs-card';
+    card.className = 'project-card cs-card' + (c.flagship ? ' cs-card--flagship' : '');
     card.dataset.order = String(order);
     card.innerHTML = `
       <a class="project-card-image-wrapper" href="${href}" aria-label="${esc(c.title)}: learn more">
         <img src="${esc(src(c.cover) || src(c.hero))}" alt="${esc(c.title)} cover" loading="lazy">
+        ${c.flagship ? '<span class="cs-flag">Flagship project</span>' : ''}
       </a>
       <div class="project-card-content">
         <h3 class="project-card-title">${esc(c.title)}</h3>
@@ -43,6 +44,13 @@
         <a href="${href}" class="btn btn-primary">Learn More</a>
       </div>`;
     const place = () => {
+      if (order === 0) {
+        const top = projects.querySelector('.project-card');
+        if (!top) return false;
+        top.before(card);
+        setTimeout(() => card.classList.add('visible'), 150);
+        return true;
+      }
       const first = projects.querySelector('.project-card:not([data-order])');
       if (!first) return false;
       let anchor = first;
@@ -93,6 +101,15 @@
         return `<section class="cs-block">${h}<div class="jr-gallery" data-jr-group="gallery">${(s.images || []).filter(g => src(g.image)).map(g => `
           <button type="button" class="jr-thumb" aria-label="View larger: ${esc(g.caption || '')}">
             <img src="${esc(g.image)}" alt="${esc(g.caption || '')}" loading="lazy"></button>`).join('')}</div></section>`;
+      case 'embed': {
+        // a published Google Slides course, playable on the page
+        const url = /^https:\/\/docs\.google\.com\/presentation\/d\/e\/[\w-]+\/embed/.test(s.url || '') ? s.url : '';
+        if (!url) return '';
+        return `<section class="cs-block" id="play">${h}${intro}
+          <div class="cs-embed"><iframe src="${esc(url)}" title="${esc(s.title || s.heading || 'Interactive course')}" allowfullscreen loading="lazy"></iframe></div>
+          ${src(s.link) ? `<p class="cs-embed-link"><a href="${esc(s.link)}" target="_blank" rel="noopener noreferrer">Open the course full screen &#8599;</a></p>` : ''}
+        </section>`;
+      }
       case 'note':
         return `<p class="cs-note cs-narrow">${esc(s.text)}</p>`;
       default:
