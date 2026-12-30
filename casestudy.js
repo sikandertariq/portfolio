@@ -134,7 +134,7 @@
           <a href="contact.html" class="btn btn-primary">Let's talk</a>
         </div>
       </div>`;
-    document.title = `${c.title} | Portfolio`;
+    document.title = `${c.title} | Zainab Noor, Instructional Designer`;
     document.querySelector('.navbar-nav a[href="portfolio.html"]')?.classList.add('active');
     page.hidden = false;
     setupLightbox();

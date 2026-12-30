@@ -716,7 +716,7 @@ async function renderProjectPage() {
   if (typeEl) typeEl.textContent = project.type;
 
   // Set page title
-  document.title = `${project.title} | Portfolio`;
+  document.title = `${project.title} | Zainab Noor, Instructional Designer`;
 
   // Live demo (published Storyline/Rise URL) replaces the hero image
   const demoEl = document.getElementById('project-demo');
